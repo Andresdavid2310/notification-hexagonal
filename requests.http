@@ -1,0 +1,47 @@
+### Crear usuario
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Andrés Benavides"
+}
+
+> {% client.global.set("userId", response.body.id); %}
+
+### Listar usuarios
+GET http://localhost:8080/api/users
+
+### Enviar email
+POST http://localhost:8080/api/notifications
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "channel": "EMAIL",
+  "destination": "usuario@example.com",
+  "message": "Tu pedido fue enviado"
+}
+
+### Enviar SMS
+POST http://localhost:8080/api/notifications
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "channel": "SMS",
+  "destination": "+34600111222",
+  "message": "Código de verificación: 491822"
+}
+
+### Historial completo
+GET http://localhost:8080/api/notifications
+
+### Historial por usuario
+GET http://localhost:8080/api/notifications?userId={{userId}}
+
+### Especificación OpenAPI en JSON
+GET http://localhost:8080/v3/api-docs
+Accept: application/json
+
+### Swagger UI
+GET http://localhost:8080/swagger-ui/index.html
